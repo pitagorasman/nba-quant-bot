@@ -2,9 +2,9 @@ name: NBA Monte Carlo Pipeline
 
 on:
   schedule:
-    - cron: '0 11 * * *'   # 7:00 AM VET: Liquidación de resultados y reporte de ROI
-    - cron: '0 21 * * *'   # 5:00 PM VET: Simulación Monte Carlo y envío de picks
-  workflow_dispatch:       # Permite ejecutarlo manualmente desde GitHub con un clic
+    - cron: '0 11 * * *'
+    - cron: '0 21 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -24,7 +24,7 @@ jobs:
       - name: Instalar dependencias
         run: pip install -r requirements.txt
 
-     - name: Ejecutar pipeline según horario
+      - name: Ejecutar pipeline segun horario
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -41,7 +41,7 @@ jobs:
             fi
           fi
 
-      - name: Guardar cambios en SQLite (tracker.db)
+      - name: Guardar cambios en SQLite
         run: |
           git config user.name "nba-quant-bot"
           git config user.email "bot@users.noreply.github.com"
