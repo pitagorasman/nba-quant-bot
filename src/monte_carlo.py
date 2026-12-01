@@ -7,23 +7,16 @@ class NBAMonteCarloEngine:
         self.rng = np.random.default_rng(seed)
 
     def simulate_game(self, home_stats: dict, away_stats: dict, league_avg: dict) -> dict:
-        """
-        Simula un partido completo de NBA basado en Posesiones y Eficiencia (ORtg / DRtg).
-        """
-        # 1. Posesiones esperadas del enfrentamiento
         exp_pace = (home_stats["pace"] * away_stats["pace"]) / league_avg["pace"]
         pace_std = np.sqrt((home_stats["pace_std"]**2 + away_stats["pace_std"]**2) / 2)
 
-        # 2. Eficiencia esperada ajustada por rival y localía
         half_hca = HOME_COURT_ADVANTAGE / 2.0
         exp_ortg_home = ((home_stats["ortg"] * away_stats["drtg"]) / league_avg["ortg"]) + half_hca
         exp_ortg_away = ((away_stats["ortg"] * home_stats["drtg"]) / league_avg["ortg"]) - half_hca
 
-        # Desviación estándar combinada de eficiencia
         std_eff_home = np.sqrt((home_stats["ortg_std"]**2 + away_stats["drtg_std"]**2) / 2)
         std_eff_away = np.sqrt((away_stats["ortg_std"]**2 + home_stats["drtg_std"]**2) / 2)
 
-        # 3. Muestreo de Monte Carlo (vectorizado en NumPy)
         sim_pace = self.rng.normal(exp_pace, pace_std, self.n_sims)
         sim_ortg_home = self.rng.normal(exp_ortg_home, std_eff_home, self.n_sims)
         sim_ortg_away = self.rng.normal(exp_ortg_away, std_eff_away, self.n_sims)
@@ -50,18 +43,11 @@ class NBAMonteCarloEngine:
         team_pace: float,
         opp_def_factor: float = 1.0,
     ) -> np.ndarray:
-        """
-        Simula puntos, rebotes o asistencias de un jugador modelando:
-        Producción = Minutos_simulados * Tasa_por_minuto_simulada * Factor_ritmo * Factor_rival
-        """
-        # Simular minutos en cancha (truncado entre 0 y 48)
         sim_mins = np.clip(
             self.rng.normal(player_stats["min_mean"], player_stats["min_std"], self.n_sims),
-            0.0,
-            48.0,
+            8.0,
+            46.0,
         )
-
-        # Tasa por minuto ajustada por el ritmo esperado del partido vs ritmo habitual del equipo
         pace_multiplier = game_pace / team_pace
         adj_rate_mean = player_stats["rate_per_min_mean"] * pace_multiplier * opp_def_factor
         adj_rate_std = player_stats["rate_per_min_std"] * pace_multiplier
@@ -70,28 +56,40 @@ class NBAMonteCarloEngine:
         return sim_mins * sim_rate
 
     @staticmethod
-    def evaluate_market(sim_distribution: np.ndarray, line: float, odds_over: float, odds_under: float) -> list[dict]:
+    def evaluate_market(
+        sim_distribution: np.ndarray,
+        line: float,
+        odds_over: float,
+        odds_under: float,
+        market_weight: float = 0.30,
+    ) -> list[dict]:
         """
-        Calcula probabilidad propia, Edge (+EV) y Stake sugerido (Quarter-Kelly) para Over y Under.
+        Evalúa Over y Under aplicando encogimiento bayesiano (market_weight)
+        para evitar probabilidades extremas por varianza muestral.
         """
-        prob_over = float(np.mean(sim_distribution > line))
-        prob_under = float(np.mean(sim_distribution < line))
+        raw_prob_over = float(np.mean(sim_distribution > line))
+        raw_prob_under = float(np.mean(sim_distribution < line))
 
         opportunities = []
-        for side, prob, odds in [("OVER", prob_over, odds_over), ("UNDER", prob_under, odds_under)]:
+        for side, raw_prob, odds in [
+            ("OVER", raw_prob_over, odds_over),
+            ("UNDER", raw_prob_under, odds_under),
+        ]:
             if odds <= 1.01:
                 continue
             implied_prob = 1.0 / odds
-            edge = prob - implied_prob
-            # Fórmula de Kelly fraccionado
-            full_kelly = ((prob * odds) - 1.0) / (odds - 1.0)
+            # Calibración: combina 70% simulación propia + 30% eficiencia del mercado
+            calibrated_prob = ((1.0 - market_weight) * raw_prob) + (market_weight * implied_prob)
+            edge = calibrated_prob - implied_prob
+
+            full_kelly = ((calibrated_prob * odds) - 1.0) / (odds - 1.0)
             stake_pct = max(0.0, min(MAX_STAKE_PCT, full_kelly * KELLY_FRACTION))
 
             opportunities.append({
                 "side": side,
                 "line": line,
                 "odds": odds,
-                "model_prob": round(prob, 4),
+                "model_prob": round(calibrated_prob, 4),
                 "implied_prob": round(implied_prob, 4),
                 "edge": round(edge, 4),
                 "stake_pct": round(stake_pct, 4),
