@@ -24,17 +24,21 @@ jobs:
       - name: Instalar dependencias
         run: pip install -r requirements.txt
 
-      - name: Ejecutar pipeline según horario
+     - name: Ejecutar pipeline según horario
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          HOUR=$(date -u +%H)
-          if [ "$HOUR" -lt "15" ]; then
-            python main.py --mode settle
-          else
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             python main.py --mode predict
+          else
+            HOUR=$(date -u +%H)
+            if [ "$HOUR" -lt "15" ]; then
+              python main.py --mode settle
+            else
+              python main.py --mode predict
+            fi
           fi
 
       - name: Guardar cambios en SQLite (tracker.db)
