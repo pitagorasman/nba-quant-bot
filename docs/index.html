@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NBA Quant Monte Carlo | Tracker</title>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --green: #22c55e; --red: #ef4444; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 1.5rem; }
+    .container { max-width: 1050px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+    h1 { margin: 0; font-size: 1.5rem; }
+    .bank-box { background: var(--card); padding: 0.75rem 1rem; border-radius: 10px; display: flex; align-items: center; gap: 0.5rem; }
+    input { background: #0f172a; border: 1px solid #334155; color: var(--text); padding: 0.45rem 0.65rem; border-radius: 6px; width: 100px; }
+    button { background: var(--accent); color: #0f172a; border: none; padding: 0.5rem 0.9rem; border-radius: 6px; font-weight: 600; cursor: pointer; }
+    button:hover { opacity: 0.9; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .kpi { background: var(--card); padding: 1rem; border-radius: 10px; }
+    .kpi span { color: var(--muted); font-size: 0.85rem; }
+    .kpi strong { display: block; font-size: 1.4rem; margin-top: 0.25rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .pick-card { background: var(--card); padding: 1.1rem; border-radius: 10px; border-left: 4px solid var(--accent); }
+    .badge { font-size: 0.75rem; background: #334155; padding: 0.2rem 0.5rem; border-radius: 4px; }
+    .row-form { display: flex; gap: 0.5rem; margin-top: 0.85rem; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 10px; overflow: hidden; }
+    th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #334155; font-size: 0.9rem; }
+    th { color: var(--muted); }
+    .won { color: var(--green); font-weight: 600; }
+    .lost { color: var(--red); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>🏀 NBA Quant Monte Carlo</h1>
+        <small id="updated-at" style="color: var(--muted)">Cargando datos...</small>
+      </div>
+      <div class="bank-box">
+        <label for="init-bank">Bank Inicial ($):</label>
+        <input type="number" id="init-bank" step="10" placeholder="100" />
+        <button onclick="saveBankroll()">Guardar</button>
+      </div>
+    </header>
+
+    <div class="kpis">
+      <div class="kpi"><span>Bankroll Actual</span><strong id="kpi-balance">$0.00</strong></div>
+      <div class="kpi"><span>Total Invertido</span><strong id="kpi-invested">$0.00</strong></div>
+      <div class="kpi"><span>Ganancia Neta / ROI</span><strong id="kpi-roi">$0.00 (0%)</strong></div>
+      <div class="kpi"><span>Acierto Personal</span><strong id="kpi-winrate">0% (0/0)</strong></div>
+    </div>
+
+    <h2>🎯 Selecciones del Día (Registra tu Apuesta)</h2>
+    <div id="picks-grid" class="grid"></div>
+
+    <h2>📊 Mis Apuestas Registradas</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Partido</th>
+          <th>Selección</th>
+          <th>Cuota</th>
+          <th>Invertido</th>
+          <th>Estado</th>
+          <th>Ganancia</th>
+        </tr>
+      </thead>
+      <tbody id="my-bets-body"></tbody>
+    </table>
+  </div>
+
+  <script>
+    let remoteHistory = [];
+
+    function getState() {
+      return JSON.parse(localStorage.getItem("nba_quant_user") || '{"initialBank": 100, "bets": []}');
+    }
+
+    function saveState(state) {
+      localStorage.setItem("nba_quant_user", JSON.stringify(state));
+      renderAll();
+    }
+
+    function saveBankroll() {
+      const val = parseFloat(document.getElementById("init-bank").value);
+      if (isNaN(val) || val <= 0) return alert("Ingresa un monto válido");
+      const st = getState();
+      st.initialBank = val;
+      saveState(st);
+    }
+
+    function placeUserBet(idx, matchup, selection, rawSelection, odds) {
+      const input = document.getElementById(`stake-${idx}`);
+      const stake = parseFloat(input.value);
+      if (isNaN(stake) || stake <= 0) return alert("Ingresa el monto que apostaste");
+      const st = getState();
+      st.bets.unshift({
+        id: Date.now(),
+        date: new Date().toISOString().slice(0, 10),
+        matchup,
+        selection,
+        rawSelection,
+        odds,
+        stake,
+        status: "PENDING",
+        profit: 0
+      });
+      input.value = "";
+      saveState(st);
+    }
+
+    function syncSettlements() {
+      const st = getState();
+      let changed = false;
+      st.bets.forEach(b => {
+        if (b.status !== "PENDING") return;
+        const match = remoteHistory.find(r => r.matchup === b.matchup && r.selection === b.rawSelection && r.status !== "PENDING");
+        if (match) {
+          b.status = match.status;
+          b.profit = match.status === "WON" ? +(b.stake * (b.odds - 1)).toFixed(2) : (match.status === "LOST" ? -b.stake : 0);
+          changed = true;
+        }
+      });
+      if (changed) localStorage.setItem("nba_quant_user", JSON.stringify(st));
+    }
+
+    function renderAll() {
+      const st = getState();
+      document.getElementById("init-bank").value = st.initialBank;
+
+      let invested = 0, netProfit = 0, wins = 0, losses = 0;
+      st.bets.forEach(b => {
+        if (b.status !== "PENDING") {
+          invested += b.stake;
+          netProfit += b.profit;
+          if (b.status === "WON") wins++;
+          if (b.status === "LOST") losses++;
+        }
+      });
+
+      const balance = st.initialBank + netProfit;
+      const roi = invested > 0 ? ((netProfit / invested) * 100).toFixed(1) : "0.0";
+      const decided = wins + losses;
+      const winrate = decided > 0 ? ((wins / decided) * 100).toFixed(1) : "0.0";
+
+      document.getElementById("kpi-balance").textContent = `$${balance.toFixed(2)}`;
+      document.getElementById("kpi-invested").textContent = `$${invested.toFixed(2)}`;
+      document.getElementById("kpi-roi").textContent = `${netProfit >= 0 ? "+" : ""}$${netProfit.toFixed(2)} (${roi}%)`;
+      document.getElementById("kpi-winrate").textContent = `${winrate}% (${wins}W-${losses}L)`;
+
+      const tbody = document.getElementById("my-bets-body");
+      tbody.innerHTML = st.bets.map(b => `
+        <tr>
+          <td>${b.date}</td>
+          <td>${b.matchup}</td>
+          <td><strong>${b.selection}</strong></td>
+          <td>${b.odds.toFixed(2)}</td>
+          <td>$${b.stake.toFixed(2)}</td>
+          <td class="${b.status === 'WON' ? 'won' : (b.status === 'LOST' ? 'lost' : '')}">${b.status}</td>
+          <td>${b.status === 'PENDING' ? '-' : (b.profit >= 0 ? `+$${b.profit.toFixed(2)}` : `-$${Math.abs(b.profit).toFixed(2)}`)}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="7" style="color:var(--muted)">Aún no has registrado apuestas personales.</td></tr>`;
+    }
+
+    async function init() {
+      try {
+        const res = await fetch("data.json?t=" + Date.now());
+        const data = await res.json();
+        document.getElementById("updated-at").textContent = `Última actualización: ${data.updated_at}`;
+        remoteHistory = data.history || [];
+        syncSettlements();
+
+        const grid = document.getElementById("picks-grid");
+        grid.innerHTML = (data.daily_picks || []).map((p, i) => `
+          <div class="pick-card">
+            <span class="badge">${p.market_type}</span>
+            <h3 style="margin: 0.5rem 0 0.25rem">${p.selection}</h3>
+            <div style="color: var(--muted); font-size: 0.85rem">${p.matchup}</div>
+            <div style="margin-top: 0.6rem; font-size: 0.9rem">
+              Cuota: <strong>${p.odds.toFixed(2)}</strong> | Prob: <strong>${(p.model_prob * 100).toFixed(1)}%</strong> | Edge: <strong>+${(p.edge * 100).toFixed(1)}%</strong>
+            </div>
+            <div class="row-form">
+              <input type="number" id="stake-${i}" step="1" placeholder="Monto ($)" />
+              <button onclick="placeUserBet(${i}, '${p.matchup.replace(/'/g, "\\'")}', '${p.selection.replace(/'/g, "\\'")}', '${p.raw_selection.replace(/'/g, "\\'")}', ${p.odds})">Registrar</button>
+            </div>
+          </div>
+        `).join("") || `<p style="color:var(--muted)">No hay selecciones disponibles hoy.</p>`;
+      } catch (e) {
+        document.getElementById("updated-at").textContent = "Ejecuta el workflow en GitHub para generar data.json";
+      }
+      renderAll();
+    }
+    init();
+  </script>
+</body>
+</html>
