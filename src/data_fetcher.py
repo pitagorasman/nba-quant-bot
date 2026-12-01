@@ -143,7 +143,7 @@ def get_player_recent_distribution(player_id: str, stat_col: str = "PTS") -> dic
                     val = float(stats[stat_idx])
                 except ValueError:
                     continue
-                if mins > 5.0:
+                if mins >= 18.0:
                     mins_list.append(mins)
                     rates_list.append(val / mins)
                 if len(mins_list) >= RECENT_GAMES_WINDOW:
