@@ -23,7 +23,7 @@ from src.monte_carlo import NBAMonteCarloEngine
 from src.database import BetTrackerDB
 from src.telegram_bot import (
     send_telegram_message,
-    format_daily_picks,
+    send_split_daily_picks,
     format_settlement_report,
 )
 
@@ -93,9 +93,17 @@ def export_webapp_json(latest_picks: list[dict] | None = None):
         json.dump(payload, f, ensure_ascii=False, indent=2)
 
 def run_predictions():
-    db = BetTrackerDB()
-    engine = NBAMonteCarloEngine()
-    bankroll = db.get_current_bankroll()
+    game_picks = total_picks[:3] + moneyline_picks[:2]
+    prop_picks = player_picks[:3]
+    selected_picks = game_picks + prop_picks
+
+for pick in selected_picks:
+    db_record = dict(pick)
+    db_record["selection"] = pick["raw_selection"]
+    db.save_pick(db_record)
+
+export_webapp_json(selected_picks)
+send_split_daily_picks(game_picks, prop_picks, bankroll)
 
     print("1. Descargando métricas avanzadas de equipos NBA...")
     teams_stats, league_avg = get_team_advanced_stats()
