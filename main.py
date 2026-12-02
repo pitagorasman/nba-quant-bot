@@ -33,6 +33,7 @@ PROP_MAP = {
     "player_assists": ("AST", "PLAYER_AST"),
 }
 
+
 def extract_best_two_way_odds(bookmakers: list[dict], market_key: str) -> dict:
     best = {}
     for bm in bookmakers:
@@ -47,6 +48,7 @@ def extract_best_two_way_odds(bookmakers: list[dict], market_key: str) -> dict:
                 if key not in best or price > best[key]:
                     best[key] = price
     return best
+
 
 def extract_player_prop_lines(bookmakers: list[dict], market_key: str) -> dict:
     props = {}
@@ -66,8 +68,8 @@ def extract_player_prop_lines(bookmakers: list[dict], market_key: str) -> dict:
                     props[(player_name, point)][side] = price
     return props
 
+
 def export_webapp_json(latest_picks: list[dict] | None = None):
-    """Exporta datos hacia docs/data.json para la Web App de GitHub Pages."""
     os.makedirs("docs", exist_ok=True)
     json_path = "docs/data.json"
 
@@ -92,18 +94,11 @@ def export_webapp_json(latest_picks: list[dict] | None = None):
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
 
+
 def run_predictions():
-    game_picks = total_picks[:3] + moneyline_picks[:2]
-    prop_picks = player_picks[:3]
-    selected_picks = game_picks + prop_picks
-
-for pick in selected_picks:
-    db_record = dict(pick)
-    db_record["selection"] = pick["raw_selection"]
-    db.save_pick(db_record)
-
-export_webapp_json(selected_picks)
-send_split_daily_picks(game_picks, prop_picks, bankroll)
+    db = BetTrackerDB()
+    engine = NBAMonteCarloEngine()
+    bankroll = db.get_current_bankroll()
 
     print("1. Descargando métricas avanzadas de equipos NBA...")
     teams_stats, league_avg = get_team_advanced_stats()
@@ -140,10 +135,10 @@ send_split_daily_picks(game_picks, prop_picks, bankroll)
             odds_over = totals_odds.get(("Over", line), 0.0)
             odds_under = totals_odds.get(("Under", line), 0.0)
             opps = engine.evaluate_market(
-                sim_res["total_pts"], line, odds_over, odds_under, market_weight=0.25
+                sim_res["total_pts"], line, odds_over, odds_under, market_weight=0.35
             )
             for op in opps:
-                if op["model_prob"] >= 0.55 and op["edge"] >= 0.03:
+                if op["model_prob"] >= MIN_PROB_TOTALS and op["edge"] >= MIN_EDGE:
                     total_picks.append({
                         "game_date": game_date,
                         "game_id": event_id,
@@ -158,7 +153,7 @@ send_split_daily_picks(game_picks, prop_picks, bankroll)
                         "stake_amount": round(bankroll * max(0.01, op["stake_pct"]), 2),
                     })
 
-        # 2. Mercado Secundario: GANADOR (Moneyline seguro >= 70%)
+        # 2. Mercado Secundario: GANADOR (Moneyline seguro)
         h2h_odds = extract_best_two_way_odds(ev.get("bookmakers", []), "h2h")
         for team_name, prob in [
             (home_team, sim_res["home_win_prob"]),
@@ -168,9 +163,9 @@ send_split_daily_picks(game_picks, prop_picks, bankroll)
             if odds <= 1.01 or prob < MIN_PROB_MONEYLINE:
                 continue
             implied = 1.0 / odds
-            calibrated = 0.75 * prob + 0.25 * implied
+            calibrated = 0.65 * prob + 0.35 * implied
             edge = calibrated - implied
-            if edge >= 0.03:
+            if edge >= 0.04:
                 full_kelly = ((calibrated * odds) - 1.0) / (odds - 1.0)
                 stake_pct = max(0.01, min(MAX_STAKE_PCT, full_kelly * KELLY_FRACTION))
                 moneyline_picks.append({
@@ -187,7 +182,7 @@ send_split_daily_picks(game_picks, prop_picks, bankroll)
                     "stake_amount": round(bankroll * stake_pct, 2),
                 })
 
-        # 3. Mercado de Jugadores: PLAYER PROPS (Ajustado por defensa rival)
+        # 3. Mercado de Jugadores: PLAYER PROPS (Distribución Gamma + Ajuste Defensivo)
         props_data = fetch_event_player_props(event_id)
         prop_books = props_data.get("bookmakers", [])
         for api_market, (stat_col, db_market_label) in PROP_MAP.items():
@@ -223,7 +218,7 @@ send_split_daily_picks(game_picks, prop_picks, bankroll)
                     opp_def_factor=opp_def_factor,
                 )
                 opps = engine.evaluate_market(
-                    sim_player, line, odds_over, odds_under, market_weight=0.35
+                    sim_player, line, odds_over, odds_under, market_weight=0.45
                 )
                 for op in opps:
                     if op["model_prob"] >= MIN_PROB_TOTALS and op["edge"] >= MIN_EDGE:
@@ -241,12 +236,13 @@ send_split_daily_picks(game_picks, prop_picks, bankroll)
                             "stake_amount": round(bankroll * max(0.01, op["stake_pct"]), 2),
                         })
 
-    # Ordenar cada categoría independientemente para garantizar variedad
     total_picks.sort(key=lambda x: x["edge"], reverse=True)
     moneyline_picks.sort(key=lambda x: x["model_prob"], reverse=True)
     player_picks.sort(key=lambda x: x["edge"], reverse=True)
 
-    selected_picks = total_picks[:3] + moneyline_picks[:2] + player_picks[:3]
+    game_picks = total_picks[:3] + moneyline_picks[:2]
+    prop_picks = player_picks[:3]
+    selected_picks = game_picks + prop_picks
 
     for pick in selected_picks:
         db_record = dict(pick)
@@ -254,9 +250,9 @@ send_split_daily_picks(game_picks, prop_picks, bankroll)
         db.save_pick(db_record)
 
     export_webapp_json(selected_picks)
-    msg = format_daily_picks(selected_picks, bankroll)
-    send_telegram_message(msg)
+    send_split_daily_picks(game_picks, prop_picks, bankroll)
     print(f"Proceso completado. {len(selected_picks)} picks enviados.")
+
 
 def run_settlement():
     db = BetTrackerDB()
@@ -314,6 +310,7 @@ def run_settlement():
     report = format_settlement_report(summary)
     send_telegram_message(report)
     print("Liquidación finalizada y reporte enviado.")
+
 
 if __name__ == "__main__":
     os.makedirs("data", exist_ok=True)
