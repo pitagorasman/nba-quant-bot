@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01 02:25 UTC",
+  "updated_at": "2026-12-02 08:20 UTC",
   "daily_picks": [
     {
       "game_date": "2026-12-01",
@@ -119,9 +119,9 @@
       "model_prob": 0.796,
       "edge": 0.3612,
       "stake_amount": 50.0,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": 3.0,
+      "profit": -50.0
     },
     {
       "id": 13,
@@ -135,9 +135,9 @@
       "model_prob": 0.7933,
       "edge": 0.3677,
       "stake_amount": 50.0,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "WON",
+      "actual_value": 18.0,
+      "profit": 67.5
     },
     {
       "id": 12,
@@ -151,9 +151,9 @@
       "model_prob": 0.7584,
       "edge": 0.3881,
       "stake_amount": 50.0,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": 10.0,
+      "profit": -50.0
     },
     {
       "id": 11,
@@ -167,9 +167,9 @@
       "model_prob": 0.7227,
       "edge": 0.5894,
       "stake_amount": 50.0,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": 7.0,
+      "profit": -50.0
     },
     {
       "id": 10,
@@ -183,9 +183,9 @@
       "model_prob": 0.7744,
       "edge": 0.0799,
       "stake_amount": 50.0,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": -10.0,
+      "profit": -50.0
     },
     {
       "id": 9,
@@ -199,9 +199,9 @@
       "model_prob": 0.812,
       "edge": 0.2885,
       "stake_amount": 50.0,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": 257.0,
+      "profit": -50.0
     },
     {
       "id": 8,
@@ -215,9 +215,9 @@
       "model_prob": 0.8188,
       "edge": 0.2952,
       "stake_amount": 50.0,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": 257.0,
+      "profit": -50.0
     },
     {
       "id": 7,
@@ -231,9 +231,9 @@
       "model_prob": 0.7938,
       "edge": 0.313,
       "stake_amount": 50.0,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": 257.0,
+      "profit": -50.0
     },
     {
       "id": 6,
@@ -247,9 +247,9 @@
       "model_prob": 0.9425,
       "edge": 0.4663,
       "stake_amount": 50.0,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": 6.0,
+      "profit": -50.0
     },
     {
       "id": 5,
@@ -263,9 +263,9 @@
       "model_prob": 0.8544,
       "edge": 0.477,
       "stake_amount": 50.0,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": 6.0,
+      "profit": -50.0
     },
     {
       "id": 4,
@@ -279,9 +279,9 @@
       "model_prob": 0.9811,
       "edge": 0.4811,
       "stake_amount": 50.0,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": 33.0,
+      "profit": -50.0
     },
     {
       "id": 3,
@@ -295,9 +295,9 @@
       "model_prob": 0.9122,
       "edge": 0.4885,
       "stake_amount": 50.0,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": 14.0,
+      "profit": -50.0
     },
     {
       "id": 2,
@@ -311,9 +311,9 @@
       "model_prob": 0.9422,
       "edge": 0.534,
       "stake_amount": 50.0,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": 10.0,
+      "profit": -50.0
     },
     {
       "id": 1,
@@ -327,9 +327,9 @@
       "model_prob": 0.9302,
       "edge": 0.5731,
       "stake_amount": 50.0,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "WON",
+      "actual_value": 3.0,
+      "profit": 90.0
     }
   ]
 }
