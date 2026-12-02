@@ -2,8 +2,8 @@ name: NBA Monte Carlo Pipeline
 
 on:
   schedule:
-    - cron: '0 11 * * *'
-    - cron: '0 21 * * *'
+    - cron: '12 11 * * *'   # ~7:12 AM VET (evita congestión de las 11:00 UTC)
+    - cron: '18 20 * * *'   # ~4:18 PM VET (llega justo alrededor de las 4:30-5:00 PM VET antes de los juegos)
   workflow_dispatch:
 
 permissions:
