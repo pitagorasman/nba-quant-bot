@@ -53,13 +53,31 @@ def send_split_daily_picks(game_picks: list[dict], player_picks: list[dict], ban
     else:
         send_telegram_message("👤 *2/2 PRONÓSTICOS NBA (JUGADORES)*\nNo hubo props de jugadores con ventaja >= 6.5% hoy.")
 
+def format_settlement_report(summary: dict, settled_items: list[dict] | None = None) -> str:
+    lines = ["📊 *CIERRE Y RENDIMIENTO HISTÓRICO NBA*\n"]
 
-def format_settlement_report(summary: dict) -> str:
-    return (
-        "📊 *CIERRE Y RENDIMIENTO HISTÓRICO NBA*\n\n"
-        f"• *Balance actual:* `${summary['balance']:.2f}`\n"
-        f"• *Récord:* `{summary['wins']}W - {summary['losses']}L` ({summary['win_rate_pct']}% acierto)\n"
-        f"• *Total invertido:* `${summary['invested']:.2f}`\n"
-        f"• *Ganancia neta:* `${summary['net_profit']:+.2f}`\n"
-        f"• *ROI:* `{summary['roi_pct']:+.2f}%`"
-    )
+    if settled_items:
+        lines.append("📋 *Detalle de pronósticos liquidados:*")
+        for item in settled_items:
+            if item["status"] == "WON":
+                icon = "✅"
+            elif item["status"] == "LOST":
+                icon = "❌"
+            else:
+                icon = "➖"
+
+            lines.append(
+                f"{icon} *{item['selection']}* ({item['matchup']})\n"
+                f"   • Resultado real: `{item['actual_value']}` | Cuota: `{item['odds']:.2f}` | `{item['status']}`"
+            )
+        lines.append("")
+
+    lines.extend([
+        "💰 *Balance Acumulado:*",
+        f"• *Balance actual:* `${summary['balance']:.2f}`",
+        f"• *Récord:* `{summary['wins']}W - {summary['losses']}L` ({summary['win_rate_pct']}% acierto)",
+        f"• *Total invertido:* `${summary['invested']:.2f}`",
+        f"• *Ganancia neta:* `${summary['net_profit']:+.2f}`",
+        f"• *ROI:* `{summary['roi_pct']:+.2f}%`",
+    ])
+    return "\n".join(lines)
