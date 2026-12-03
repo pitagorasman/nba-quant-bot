@@ -114,6 +114,10 @@ def run_predictions():
     moneyline_picks = []
     player_picks = []
 
+    # Caché en memoria para no repetir consultas HTTP a ESPN por el mismo jugador
+    player_info_cache = {}
+    player_dist_cache = {}
+
     for ev in events:
         home_team = ev["home_team"]
         away_team = ev["away_team"]
@@ -193,10 +197,18 @@ def run_predictions():
                 if odds_over <= 1.01 and odds_under <= 1.01:
                     continue
 
-                p_info = find_player_info(player_name)
+                if player_name not in player_info_cache:
+                    player_info_cache[player_name] = find_player_info(player_name)
+                p_info = player_info_cache[player_name]
                 if not p_info:
                     continue
-                p_dist = get_player_recent_distribution(p_info["id"], stat_col=stat_col)
+
+                dist_key = (p_info["id"], stat_col)
+                if dist_key not in player_dist_cache:
+                    player_dist_cache[dist_key] = get_player_recent_distribution(
+                        p_info["id"], stat_col=stat_col
+                    )
+                p_dist = player_dist_cache[dist_key]
                 if not p_dist:
                     continue
 
@@ -264,6 +276,7 @@ def run_settlement():
 
     print(f"Liquidando {len(pending)} apuestas pendientes...")
     results = fetch_completed_results(days_back=2)
+    settled_items = []
 
     for bet in pending:
         m_type = bet["market_type"]
@@ -281,6 +294,13 @@ def run_settlement():
             else:
                 status = "LOST"
             db.settle_bet(bet["id"], status, actual_total)
+            settled_items.append({
+                "matchup": matchup,
+                "selection": selection,
+                "odds": bet["odds"],
+                "status": status,
+                "actual_value": f"{actual_total:.0f} pts",
+            })
 
         elif m_type == "MONEYLINE" and matchup in results["games"]:
             g = results["games"][matchup]
@@ -289,6 +309,13 @@ def run_settlement():
             actual_margin = g["home_pts"] - g["away_pts"]
             status = "WON" if picked_team == winner else "LOST"
             db.settle_bet(bet["id"], status, actual_margin)
+            settled_items.append({
+                "matchup": matchup,
+                "selection": selection,
+                "odds": bet["odds"],
+                "status": status,
+                "actual_value": f"{g['away_pts']:.0f}-{g['home_pts']:.0f} ({winner})",
+            })
 
         elif m_type.startswith("PLAYER_"):
             tokens = selection.rsplit(" ", 3)
@@ -304,12 +331,19 @@ def run_settlement():
                     else:
                         status = "LOST"
                     db.settle_bet(bet["id"], status, actual_val)
+                    settled_items.append({
+                        "matchup": matchup,
+                        "selection": selection,
+                        "odds": bet["odds"],
+                        "status": status,
+                        "actual_value": f"{actual_val:.0f} {stat_col}",
+                    })
 
     summary = db.get_performance_summary()
     export_webapp_json()
-    report = format_settlement_report(summary)
+    report = format_settlement_report(summary, settled_items)
     send_telegram_message(report)
-    print("Liquidación finalizada y reporte enviado.")
+    print(f"Liquidación finalizada ({len(settled_items)} apuestas resueltas) y reporte enviado.")
 
 
 if __name__ == "__main__":
