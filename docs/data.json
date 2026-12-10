@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09 23:35 UTC",
+  "updated_at": "2026-12-10 08:19 UTC",
   "daily_picks": [
     {
       "game_date": "2026-12-11",
@@ -247,9 +247,9 @@
       "model_prob": 0.6056,
       "edge": 0.1294,
       "stake_amount": 8.93,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "WON",
+      "actual_value": 15.0,
+      "profit": 9.82
     },
     {
       "id": 74,
