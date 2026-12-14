@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13 23:57 UTC",
+  "updated_at": "2026-12-14 08:37 UTC",
   "daily_picks": [
     {
       "game_date": "2026-12-13",
@@ -106,9 +106,9 @@
       "model_prob": 0.7601,
       "edge": 0.2601,
       "stake_amount": 10.33,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "WON",
+      "actual_value": 11.0,
+      "profit": 10.33
     },
     {
       "id": 89,
@@ -122,9 +122,9 @@
       "model_prob": 0.7691,
       "edge": 0.2691,
       "stake_amount": 10.33,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": 0.0,
+      "profit": -10.33
     },
     {
       "id": 88,
@@ -138,9 +138,9 @@
       "model_prob": 0.7655,
       "edge": 0.2801,
       "stake_amount": 10.33,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "WON",
+      "actual_value": 28.0,
+      "profit": 10.95
     },
     {
       "id": 87,
@@ -154,9 +154,9 @@
       "model_prob": 0.864,
       "edge": 0.0576,
       "stake_amount": 10.33,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "WON",
+      "actual_value": 5.0,
+      "profit": 2.48
     },
     {
       "id": 86,
@@ -170,9 +170,9 @@
       "model_prob": 0.7074,
       "edge": 0.1839,
       "stake_amount": 10.33,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": 230.0,
+      "profit": -10.33
     },
     {
       "id": 85,
@@ -186,9 +186,9 @@
       "model_prob": 0.7194,
       "edge": 0.1931,
       "stake_amount": 10.33,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": 230.0,
+      "profit": -10.33
     },
     {
       "id": 84,
@@ -202,9 +202,9 @@
       "model_prob": 0.7298,
       "edge": 0.2007,
       "stake_amount": 10.33,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": 230.0,
+      "profit": -10.33
     },
     {
       "id": 83,
