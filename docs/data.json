@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 14:23 UTC",
+  "updated_at": "2026-12-19 20:57 UTC",
   "daily_picks": [
     {
       "game_date": "2026-12-20",
@@ -102,9 +102,9 @@
       "model_prob": 0.6516,
       "edge": 0.1638,
       "stake_amount": 10.97,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": 3.0,
+      "profit": -10.97
     },
     {
       "id": 144,
@@ -150,9 +150,9 @@
       "model_prob": 0.738,
       "edge": 0.2144,
       "stake_amount": 10.97,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "WON",
+      "actual_value": 9.0,
+      "profit": 9.98
     },
     {
       "id": 141,
@@ -166,9 +166,9 @@
       "model_prob": 0.8583,
       "edge": 0.1064,
       "stake_amount": 10.97,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": -11.0,
+      "profit": -10.97
     },
     {
       "id": 140,
@@ -182,9 +182,9 @@
       "model_prob": 0.6736,
       "edge": 0.1527,
       "stake_amount": 10.97,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "WON",
+      "actual_value": 223.0,
+      "profit": 10.09
     },
     {
       "id": 139,
@@ -198,9 +198,9 @@
       "model_prob": 0.6807,
       "edge": 0.1572,
       "stake_amount": 10.97,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "WON",
+      "actual_value": 223.0,
+      "profit": 9.98
     },
     {
       "id": 138,
@@ -214,9 +214,9 @@
       "model_prob": 0.6847,
       "edge": 0.1665,
       "stake_amount": 10.97,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "WON",
+      "actual_value": 223.0,
+      "profit": 10.2
     },
     {
       "id": 137,
@@ -230,9 +230,9 @@
       "model_prob": 0.7166,
       "edge": 0.2115,
       "stake_amount": 10.97,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": 8.0,
+      "profit": -10.97
     },
     {
       "id": 136,
@@ -246,9 +246,9 @@
       "model_prob": 0.6619,
       "edge": 0.2175,
       "stake_amount": 10.97,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": 8.0,
+      "profit": -10.97
     },
     {
       "id": 135,
@@ -262,9 +262,9 @@
       "model_prob": 0.6065,
       "edge": 0.2219,
       "stake_amount": 10.97,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": 8.0,
+      "profit": -10.97
     },
     {
       "id": 134,
@@ -278,9 +278,9 @@
       "model_prob": 0.7323,
       "edge": 0.2142,
       "stake_amount": 10.97,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "WON",
+      "actual_value": 9.0,
+      "profit": 10.2
     },
     {
       "id": 133,
@@ -294,9 +294,9 @@
       "model_prob": 0.857,
       "edge": 0.1051,
       "stake_amount": 10.97,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": -11.0,
+      "profit": -10.97
     },
     {
       "id": 132,
@@ -310,9 +310,9 @@
       "model_prob": 0.6867,
       "edge": 0.1548,
       "stake_amount": 10.97,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "WON",
+      "actual_value": 223.0,
+      "profit": 9.65
     },
     {
       "id": 131,
@@ -326,9 +326,9 @@
       "model_prob": 0.6721,
       "edge": 0.1566,
       "stake_amount": 10.97,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "WON",
+      "actual_value": 227.0,
+      "profit": 10.31
     },
     {
       "id": 130,
@@ -342,9 +342,9 @@
       "model_prob": 0.6808,
       "edge": 0.1573,
       "stake_amount": 10.97,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "WON",
+      "actual_value": 227.0,
+      "profit": 9.98
     },
     {
       "id": 129,
@@ -358,9 +358,9 @@
       "model_prob": 0.7163,
       "edge": 0.1844,
       "stake_amount": 10.97,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": 9.0,
+      "profit": -10.97
     },
     {
       "id": 128,
@@ -374,9 +374,9 @@
       "model_prob": 0.7882,
       "edge": 0.193,
       "stake_amount": 10.97,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "WON",
+      "actual_value": 8.0,
+      "profit": 7.46
     },
     {
       "id": 127,
@@ -390,9 +390,9 @@
       "model_prob": 0.6304,
       "edge": 0.2049,
       "stake_amount": 10.97,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "WON",
+      "actual_value": 8.0,
+      "profit": 14.81
     },
     {
       "id": 126,
@@ -406,9 +406,9 @@
       "model_prob": 0.6551,
       "edge": 0.1834,
       "stake_amount": 10.97,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": -8.0,
+      "profit": -10.97
     },
     {
       "id": 125,
@@ -422,9 +422,9 @@
       "model_prob": 0.6063,
       "edge": 0.0882,
       "stake_amount": 10.04,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": 235.0,
+      "profit": -10.04
     },
     {
       "id": 124,
@@ -438,9 +438,9 @@
       "model_prob": 0.6167,
       "edge": 0.0931,
       "stake_amount": 10.7,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": 235.0,
+      "profit": -10.7
     },
     {
       "id": 123,
@@ -454,9 +454,9 @@
       "model_prob": 0.618,
       "edge": 0.0999,
       "stake_amount": 10.97,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "WON",
+      "actual_value": 230.0,
+      "profit": 10.2
     },
     {
       "id": 122,
@@ -470,9 +470,9 @@
       "model_prob": 0.7238,
       "edge": 0.1652,
       "stake_amount": 10.97,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": 6.0,
+      "profit": -10.97
     },
     {
       "id": 121,
@@ -486,9 +486,9 @@
       "model_prob": 0.614,
       "edge": 0.1696,
       "stake_amount": 10.97,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": 6.0,
+      "profit": -10.97
     },
     {
       "id": 120,
@@ -502,9 +502,9 @@
       "model_prob": 0.6715,
       "edge": 0.1715,
       "stake_amount": 10.97,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": 6.0,
+      "profit": -10.97
     },
     {
       "id": 119,
@@ -518,9 +518,9 @@
       "model_prob": 0.6483,
       "edge": 0.1854,
       "stake_amount": 10.97,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": -8.0,
+      "profit": -10.97
     },
     {
       "id": 118,
@@ -534,9 +534,9 @@
       "model_prob": 0.7027,
       "edge": 0.1846,
       "stake_amount": 10.97,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "WON",
+      "actual_value": 12.0,
+      "profit": 10.2
     },
     {
       "id": 117,
@@ -550,9 +550,9 @@
       "model_prob": 0.751,
       "edge": 0.2075,
       "stake_amount": 10.97,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": 4.0,
+      "profit": -10.97
     },
     {
       "id": 116,
@@ -566,9 +566,9 @@
       "model_prob": 0.6422,
       "edge": 0.2341,
       "stake_amount": 10.97,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": 4.0,
+      "profit": -10.97
     },
     {
       "id": 115,
@@ -662,9 +662,9 @@
       "model_prob": 0.7025,
       "edge": 0.1843,
       "stake_amount": 10.97,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "WON",
+      "actual_value": 12.0,
+      "profit": 10.2
     },
     {
       "id": 109,
@@ -678,9 +678,9 @@
       "model_prob": 0.7528,
       "edge": 0.2093,
       "stake_amount": 10.97,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": 4.0,
+      "profit": -10.97
     },
     {
       "id": 108,
@@ -694,9 +694,9 @@
       "model_prob": 0.6456,
       "edge": 0.2374,
       "stake_amount": 10.97,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": 4.0,
+      "profit": -10.97
     },
     {
       "id": 107,
