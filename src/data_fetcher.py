@@ -8,13 +8,29 @@ ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
 ESPN_WEB = "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba"
 HEADERS = {"User-Agent": "Mozilla/5.0"}
 
-# Normalización de nombres entre ESPN y The Odds API (ej. LA Clippers vs Los Angeles Clippers)
+# Normalización de nombres de equipos en ESPN
 TEAM_NAME_ALIASES = {
     "LA Clippers": "Los Angeles Clippers",
 }
 
+
 def _normalize_team(name: str) -> str:
     return TEAM_NAME_ALIASES.get(name, name)
+
+
+def _american_to_decimal(ml: float | int | str | None) -> float:
+    if ml is None:
+        return 0.0
+    try:
+        val = float(ml)
+        if val >= 100:
+            return round(1.0 + (val / 100.0), 2)
+        if val <= -100:
+            return round(1.0 + (100.0 / abs(val)), 2)
+    except (ValueError, TypeError):
+        pass
+    return 0.0
+
 
 def get_team_advanced_stats() -> tuple[dict, dict]:
     """
@@ -36,21 +52,28 @@ def get_team_advanced_stats() -> tuple[dict, dict]:
             "drtgs": [],
         }
 
-    # Recorrer los últimos 25 días de partidos para reunir ~12-15 juegos recientes por equipo
     today = datetime.utcnow()
     for d in range(1, 26):
         date_str = (today - timedelta(days=d)).strftime("%Y%m%d")
-        sb = requests.get(
-            f"{ESPN_BASE}/scoreboard?dates={date_str}", headers=HEADERS, timeout=15
-        ).json()
+        try:
+            sb = requests.get(
+                f"{ESPN_BASE}/scoreboard?dates={date_str}", headers=HEADERS, timeout=15
+            ).json()
+        except Exception:
+            continue
+
         for ev in sb.get("events", []):
             comp = ev["competitions"][0]
             if not comp["status"]["type"]["completed"]:
                 continue
             gid = ev["id"]
-            summary = requests.get(
-                f"{ESPN_BASE}/summary?event={gid}", headers=HEADERS, timeout=15
-            ).json()
+            try:
+                summary = requests.get(
+                    f"{ESPN_BASE}/summary?event={gid}", headers=HEADERS, timeout=15
+                ).json()
+            except Exception:
+                continue
+
             box_teams = summary.get("boxscore", {}).get("teams", [])
             if len(box_teams) < 2:
                 continue
@@ -59,16 +82,21 @@ def get_team_advanced_stats() -> tuple[dict, dict]:
             for bt in box_teams:
                 tid = bt["team"]["id"]
                 stats_dict = {s["name"]: s["displayValue"] for s in bt.get("statistics", [])}
-                # FGA, FTA, OREB, TOV para estimar posesiones: FGA + 0.44*FTA - OREB + TOV
-                fga = float(stats_dict.get("fieldGoalsMade-fieldGoalsAttempted", "0-0").split("-")[1])
-                fta = float(stats_dict.get("freeThrowsMade-freeThrowsAttempted", "0-0").split("-")[1])
-                oreb = float(stats_dict.get("offensiveRebounds", 0))
-                tov = float(stats_dict.get("totalTurnovers", stats_dict.get("turnovers", 0)))
+                try:
+                    fga = float(stats_dict.get("fieldGoalsMade-fieldGoalsAttempted", "0-0").split("-")[1])
+                    fta = float(stats_dict.get("freeThrowsMade-freeThrowsAttempted", "0-0").split("-")[1])
+                except (ValueError, IndexError):
+                    fga, fta = 85.0, 20.0
+                oreb = float(stats_dict.get("offensiveRebounds", 0) or 0)
+                tov = float(stats_dict.get("totalTurnovers", stats_dict.get("turnovers", 0)) or 0)
                 pts = next(
                     (float(c["score"]) for c in comp["competitors"] if c["id"] == tid), 0.0
                 )
                 poss = max(75.0, fga + 0.44 * fta - oreb + tov)
                 parsed.append({"tid": tid, "pts": pts, "poss": poss})
+
+            if len(parsed) < 2:
+                continue
 
             avg_poss = (parsed[0]["poss"] + parsed[1]["poss"]) / 2.0
             for i in (0, 1):
@@ -78,6 +106,7 @@ def get_team_advanced_stats() -> tuple[dict, dict]:
                     raw_stats[tid]["paces"].append(avg_poss)
                     raw_stats[tid]["ortgs"].append((parsed[i]["pts"] / avg_poss) * 100.0)
                     raw_stats[tid]["drtgs"].append((parsed[opp]["pts"] / avg_poss) * 100.0)
+        time.sleep(0.1)
 
     teams = {}
     all_paces, all_ortgs = [], []
@@ -100,10 +129,11 @@ def get_team_advanced_stats() -> tuple[dict, dict]:
         all_ortgs.append(ortg_mean)
 
     league_avg = {
-        "pace": float(np.mean(all_paces)),
-        "ortg": float(np.mean(all_ortgs)),
+        "pace": float(np.mean(all_paces)) if all_paces else 99.0,
+        "ortg": float(np.mean(all_ortgs)) if all_ortgs else 114.0,
     }
     return teams, league_avg
+
 
 def find_player_info(full_name: str) -> dict | None:
     url = f"https://site.web.api.espn.com/apis/common/v3/search?query={requests.utils.quote(full_name)}&limit=5&type=player"
@@ -114,6 +144,7 @@ def find_player_info(full_name: str) -> dict | None:
         if item.get("league") == "nba":
             return {"id": item["id"], "full_name": item["displayName"]}
     return None
+
 
 def get_player_recent_distribution(player_id: str, stat_col: str = "PTS") -> dict | None:
     """Extrae game logs recientes del jugador desde ESPN y calcula tasa por minuto."""
@@ -152,7 +183,6 @@ def get_player_recent_distribution(player_id: str, stat_col: str = "PTS") -> dic
     if len(mins_list) < 5:
         return None
 
-    # Obtener equipo actual del perfil del jugador
     athlete_resp = requests.get(f"{ESPN_WEB}/athletes/{player_id}", headers=HEADERS, timeout=15)
     if athlete_resp.status_code == 200:
         t_info = athlete_resp.json().get("athlete", {}).get("team", {})
@@ -160,29 +190,88 @@ def get_player_recent_distribution(player_id: str, stat_col: str = "PTS") -> dic
 
     return {
         "team_name": team_name,
-        "min_mean": float(np.mean(mins_list)),
+        "min_mean": float(np.median(mins_list)),
         "min_std": float(max(2.0, np.std(mins_list, ddof=1))),
         "rate_per_min_mean": float(np.mean(rates_list)),
         "rate_per_min_std": float(max(0.05, np.std(rates_list, ddof=1))),
     }
 
+
 def fetch_nba_game_odds() -> list[dict]:
-    """Obtiene partidos del día y cuotas de Moneyline (h2h) y Totales (totals)."""
-    if not ODDS_API_KEY:
-        return []
-    url = "https://api.the-odds-api.com/v4/sports/basketball_nba/odds"
-    params = {
-        "apiKey": ODDS_API_KEY,
-        "regions": "us",
-        "markets": "h2h,totals",
-        "oddsFormat": "decimal",
-    }
-    resp = requests.get(url, params=params, timeout=20)
+    """
+    Obtiene partidos NBA del día y cuotas de Moneyline (h2h) y Totales (totals)
+    directamente desde el scoreboard público de ESPN (0 créditos, sin API key).
+    """
+    today_str = datetime.utcnow().strftime("%Y%m%d")
+    url = f"{ESPN_BASE}/scoreboard?dates={today_str}"
+    resp = requests.get(url, headers=HEADERS, timeout=20)
     resp.raise_for_status()
-    return resp.json()
+    events_raw = resp.json().get("events", [])
+
+    formatted_events = []
+    for ev in events_raw:
+        comp = ev.get("competitions", [{}])[0]
+        state = (
+            ev.get("status", {}).get("type", {}).get("state")
+            or comp.get("status", {}).get("type", {}).get("state", "")
+        )
+        if state != "pre":
+            continue
+
+        competitors = comp.get("competitors", [])
+        if len(competitors) != 2:
+            continue
+
+        home_c = next((c for c in competitors if c.get("homeAway") == "home"), None)
+        away_c = next((c for c in competitors if c.get("homeAway") == "away"), None)
+        if not home_c or not away_c:
+            continue
+
+        home_name = _normalize_team(home_c["team"]["displayName"])
+        away_name = _normalize_team(away_c["team"]["displayName"])
+
+        odds_list = comp.get("odds", [])
+        h2h_outcomes = []
+        total_outcomes = []
+
+        if odds_list and isinstance(odds_list[0], dict):
+            primary = odds_list[0]
+            h_ml = _american_to_decimal(primary.get("homeTeamOdds", {}).get("moneyLine"))
+            a_ml = _american_to_decimal(primary.get("awayTeamOdds", {}).get("moneyLine"))
+            if h_ml > 1.01:
+                h2h_outcomes.append({"name": home_name, "price": h_ml})
+            if a_ml > 1.01:
+                h2h_outcomes.append({"name": away_name, "price": a_ml})
+
+            if primary.get("overUnder") is not None:
+                line = float(primary["overUnder"])
+                o_odds = _american_to_decimal(primary.get("overOdds")) or 1.91
+                u_odds = _american_to_decimal(primary.get("underOdds")) or 1.91
+                total_outcomes.append({"name": "Over", "point": line, "price": o_odds})
+                total_outcomes.append({"name": "Under", "point": line, "price": u_odds})
+
+        markets = []
+        if h2h_outcomes:
+            markets.append({"key": "h2h", "outcomes": h2h_outcomes})
+        if total_outcomes:
+            markets.append({"key": "totals", "outcomes": total_outcomes})
+
+        formatted_events.append({
+            "id": ev["id"],
+            "commence_time": ev.get("date", ""),
+            "home_team": home_name,
+            "away_team": away_name,
+            "bookmakers": [{"key": "espn", "markets": markets}] if markets else [],
+        })
+
+    return formatted_events
+
 
 def fetch_event_player_props(event_id: str) -> dict:
-    """Obtiene líneas de puntos, rebotes y asistencias de jugadores para un partido."""
+    """
+    Obtiene líneas de jugadores si hay créditos activos en The Odds API.
+    Si responde 401 (sin créditos), omite en silencio sin detener el bot.
+    """
     if not ODDS_API_KEY:
         return {}
     url = f"https://api.the-odds-api.com/v4/sports/basketball_nba/events/{event_id}/odds"
@@ -192,19 +281,27 @@ def fetch_event_player_props(event_id: str) -> dict:
         "markets": "player_points,player_rebounds,player_assists",
         "oddsFormat": "decimal",
     }
-    resp = requests.get(url, params=params, timeout=20)
-    if resp.status_code != 200:
+    try:
+        resp = requests.get(url, params=params, timeout=15)
+        if resp.status_code != 200:
+            return {}
+        return resp.json()
+    except Exception:
         return {}
-    return resp.json()
+
 
 def fetch_completed_results(days_back: int = 2) -> dict:
     """Descarga marcadores finales y boxscores de jugadores desde ESPN para liquidar apuestas."""
     results = {"games": {}, "players": {}}
     for d in range(1, days_back + 1):
         date_str = (datetime.utcnow() - timedelta(days=d)).strftime("%Y%m%d")
-        sb = requests.get(
-            f"{ESPN_BASE}/scoreboard?dates={date_str}", headers=HEADERS, timeout=15
-        ).json()
+        try:
+            sb = requests.get(
+                f"{ESPN_BASE}/scoreboard?dates={date_str}", headers=HEADERS, timeout=15
+            ).json()
+        except Exception:
+            continue
+
         for ev in sb.get("events", []):
             comp = ev["competitions"][0]
             if not comp["status"]["type"]["completed"]:
@@ -226,9 +323,13 @@ def fetch_completed_results(days_back: int = 2) -> dict:
                 "total_pts": home_pts + away_pts,
             }
 
-            summary = requests.get(
-                f"{ESPN_BASE}/summary?event={ev['id']}", headers=HEADERS, timeout=15
-            ).json()
+            try:
+                summary = requests.get(
+                    f"{ESPN_BASE}/summary?event={ev['id']}", headers=HEADERS, timeout=15
+                ).json()
+            except Exception:
+                continue
+
             for team_box in summary.get("boxscore", {}).get("players", []):
                 for stat_group in team_box.get("statistics", []):
                     names = stat_group.get("names", [])
