@@ -1,47 +1,37 @@
 {
-  "updated_at": "2026-12-22 11:55 UTC",
+  "updated_at": "2026-12-22 15:59 UTC",
   "daily_picks": [
     {
-      "game_date": "2026-12-22",
-      "game_id": "401910160",
-      "matchup": "New York Knicks @ Cleveland Cavaliers",
+      "game_date": "2026-12-23",
+      "game_id": "401910171",
+      "matchup": "Dallas Mavericks @ Golden State Warriors",
       "market_type": "TOTAL",
-      "selection": "OVER 219.5 PTS (Proy: 228.7)",
-      "raw_selection": "OVER 219.5",
+      "selection": "OVER 227.5 PTS (Proy: 235.1)",
+      "raw_selection": "OVER 227.5",
       "odds": 1.91,
-      "model_prob": 0.6617,
-      "edge": 0.1381,
-      "stake_pct": 0.025,
-      "stake_amount": 8.61
-    },
-    {
-      "game_date": "2026-12-22",
-      "game_id": "401910165",
-      "matchup": "Memphis Grizzlies @ New Orleans Pelicans",
-      "market_type": "TOTAL",
-      "selection": "UNDER 226.5 PTS (Proy: 217.1)",
-      "raw_selection": "UNDER 226.5",
-      "odds": 1.91,
-      "model_prob": 0.6517,
-      "edge": 0.1281,
-      "stake_pct": 0.025,
-      "stake_amount": 8.61
-    },
-    {
-      "game_date": "2026-12-22",
-      "game_id": "401910164",
-      "matchup": "Phoenix Suns @ Minnesota Timberwolves",
-      "market_type": "TOTAL",
-      "selection": "OVER 221.5 PTS (Proy: 229.7)",
-      "raw_selection": "OVER 221.5",
-      "odds": 1.91,
-      "model_prob": 0.6421,
-      "edge": 0.1185,
-      "stake_pct": 0.025,
-      "stake_amount": 8.61
+      "model_prob": 0.6119,
+      "edge": 0.0884,
+      "stake_pct": 0.0232,
+      "stake_amount": 8.32
     }
   ],
   "history": [
+    {
+      "id": 161,
+      "created_at": "2026-12-22T15:59:00.294855",
+      "game_date": "2026-12-23",
+      "game_id": "401910171",
+      "matchup": "Dallas Mavericks @ Golden State Warriors",
+      "market_type": "TOTAL",
+      "selection": "OVER 227.5",
+      "odds": 1.91,
+      "model_prob": 0.6119,
+      "edge": 0.0884,
+      "stake_amount": 8.32,
+      "status": "PENDING",
+      "actual_value": null,
+      "profit": 0.0
+    },
     {
       "id": 160,
       "created_at": "2026-12-21T18:00:08.387820",
@@ -1625,22 +1615,6 @@
       "status": "LOST",
       "actual_value": 239.0,
       "profit": -12.8
-    },
-    {
-      "id": 61,
-      "created_at": "2026-12-07T21:35:50.197095",
-      "game_date": "2026-12-08",
-      "game_id": "940d19d7badf9ce2d7ed05d9a8554024",
-      "matchup": "Miami Heat @ Indiana Pacers",
-      "market_type": "PLAYER_PTS",
-      "selection": "Obi Toppin OVER 9.5 PTS",
-      "odds": 1.9,
-      "model_prob": 0.7339,
-      "edge": 0.2076,
-      "stake_amount": 12.8,
-      "status": "WON",
-      "actual_value": 13.0,
-      "profit": 11.52
     }
   ]
 }
