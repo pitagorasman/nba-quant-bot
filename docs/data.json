@@ -1,21 +1,37 @@
 {
-  "updated_at": "2026-12-22 15:59 UTC",
+  "updated_at": "2026-12-22 23:52 UTC",
   "daily_picks": [
     {
       "game_date": "2026-12-23",
       "game_id": "401910171",
       "matchup": "Dallas Mavericks @ Golden State Warriors",
       "market_type": "TOTAL",
-      "selection": "OVER 227.5 PTS (Proy: 235.1)",
-      "raw_selection": "OVER 227.5",
+      "selection": "OVER 221.5 PTS (Proy: 235.2)",
+      "raw_selection": "OVER 221.5",
       "odds": 1.91,
-      "model_prob": 0.6119,
-      "edge": 0.0884,
-      "stake_pct": 0.0232,
-      "stake_amount": 8.32
+      "model_prob": 0.6853,
+      "edge": 0.1617,
+      "stake_pct": 0.025,
+      "stake_amount": 8.96
     }
   ],
   "history": [
+    {
+      "id": 162,
+      "created_at": "2026-12-22T23:52:16.439637",
+      "game_date": "2026-12-23",
+      "game_id": "401910171",
+      "matchup": "Dallas Mavericks @ Golden State Warriors",
+      "market_type": "TOTAL",
+      "selection": "OVER 221.5",
+      "odds": 1.91,
+      "model_prob": 0.6853,
+      "edge": 0.1617,
+      "stake_amount": 8.96,
+      "status": "PENDING",
+      "actual_value": null,
+      "profit": 0.0
+    },
     {
       "id": 161,
       "created_at": "2026-12-22T15:59:00.294855",
@@ -1595,22 +1611,6 @@
       "odds": 1.95,
       "model_prob": 0.7382,
       "edge": 0.2254,
-      "stake_amount": 12.8,
-      "status": "LOST",
-      "actual_value": 239.0,
-      "profit": -12.8
-    },
-    {
-      "id": 62,
-      "created_at": "2026-12-07T22:00:11.136474",
-      "game_date": "2026-12-08",
-      "game_id": "a7a7abf6dcc5b365e26e34e4205f08db",
-      "matchup": "Golden State Warriors @ New Orleans Pelicans",
-      "market_type": "TOTAL",
-      "selection": "UNDER 235.0",
-      "odds": 1.95,
-      "model_prob": 0.742,
-      "edge": 0.2292,
       "stake_amount": 12.8,
       "status": "LOST",
       "actual_value": 239.0,
