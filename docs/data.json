@@ -1,46 +1,6 @@
 {
-  "updated_at": "2026-12-23 23:44 UTC",
-  "daily_picks": [
-    {
-      "game_date": "2026-12-24",
-      "game_id": "401910181",
-      "matchup": "Minnesota Timberwolves @ Milwaukee Bucks",
-      "market_type": "TOTAL",
-      "selection": "OVER 226.5 PTS (Proy: 240.0)",
-      "raw_selection": "OVER 226.5",
-      "odds": 1.91,
-      "model_prob": 0.7188,
-      "edge": 0.1952,
-      "stake_pct": 0.025,
-      "stake_amount": 9.36
-    },
-    {
-      "game_date": "2026-12-24",
-      "game_id": "401910178",
-      "matchup": "Utah Jazz @ New York Knicks",
-      "market_type": "TOTAL",
-      "selection": "OVER 226.5 PTS (Proy: 235.0)",
-      "raw_selection": "OVER 226.5",
-      "odds": 1.91,
-      "model_prob": 0.6425,
-      "edge": 0.1189,
-      "stake_pct": 0.025,
-      "stake_amount": 9.36
-    },
-    {
-      "game_date": "2026-12-24",
-      "game_id": "401910180",
-      "matchup": "Toronto Raptors @ Memphis Grizzlies",
-      "market_type": "TOTAL",
-      "selection": "UNDER 218.5 PTS (Proy: 210.2)",
-      "raw_selection": "UNDER 218.5",
-      "odds": 1.91,
-      "model_prob": 0.6345,
-      "edge": 0.1109,
-      "stake_pct": 0.025,
-      "stake_amount": 9.36
-    }
-  ],
+  "updated_at": "2026-12-24 15:47 UTC",
+  "daily_picks": [],
   "history": [
     {
       "id": 168,
