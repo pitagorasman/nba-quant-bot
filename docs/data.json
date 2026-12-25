@@ -1,34 +1,66 @@
 {
-  "updated_at": "2026-12-25 15:51 UTC",
+  "updated_at": "2026-12-25 23:27 UTC",
   "daily_picks": [
     {
       "game_date": "2026-12-26",
       "game_id": "401909101",
       "matchup": "Denver Nuggets @ Golden State Warriors",
       "market_type": "TOTAL",
-      "selection": "OVER 234.5 PTS (Proy: 243.5)",
-      "raw_selection": "OVER 234.5",
+      "selection": "OVER 235.5 PTS (Proy: 243.3)",
+      "raw_selection": "OVER 235.5",
       "odds": 1.91,
-      "model_prob": 0.6292,
-      "edge": 0.1056,
-      "stake_pct": 0.025,
-      "stake_amount": 9.28
+      "model_prob": 0.6148,
+      "edge": 0.0912,
+      "stake_pct": 0.0239,
+      "stake_amount": 8.87
     },
     {
       "game_date": "2026-12-26",
       "game_id": "401909100",
       "matchup": "Oklahoma City Thunder @ Minnesota Timberwolves",
       "market_type": "TOTAL",
-      "selection": "OVER 223.5 PTS (Proy: 230.2)",
+      "selection": "OVER 223.5 PTS (Proy: 229.8)",
       "raw_selection": "OVER 223.5",
       "odds": 1.91,
-      "model_prob": 0.6182,
-      "edge": 0.0947,
-      "stake_pct": 0.0248,
-      "stake_amount": 9.2
+      "model_prob": 0.6116,
+      "edge": 0.088,
+      "stake_pct": 0.0231,
+      "stake_amount": 8.57
     }
   ],
   "history": [
+    {
+      "id": 172,
+      "created_at": "2026-12-25T23:27:32.409861",
+      "game_date": "2026-12-26",
+      "game_id": "401909100",
+      "matchup": "Oklahoma City Thunder @ Minnesota Timberwolves",
+      "market_type": "TOTAL",
+      "selection": "OVER 223.5",
+      "odds": 1.91,
+      "model_prob": 0.6116,
+      "edge": 0.088,
+      "stake_amount": 8.57,
+      "status": "PENDING",
+      "actual_value": null,
+      "profit": 0.0
+    },
+    {
+      "id": 171,
+      "created_at": "2026-12-25T23:27:32.406030",
+      "game_date": "2026-12-26",
+      "game_id": "401909101",
+      "matchup": "Denver Nuggets @ Golden State Warriors",
+      "market_type": "TOTAL",
+      "selection": "OVER 235.5",
+      "odds": 1.91,
+      "model_prob": 0.6148,
+      "edge": 0.0912,
+      "stake_amount": 8.87,
+      "status": "PENDING",
+      "actual_value": null,
+      "profit": 0.0
+    },
     {
       "id": 170,
       "created_at": "2026-12-25T15:51:12.172845",
@@ -1596,38 +1628,6 @@
       "status": "LOST",
       "actual_value": 1.0,
       "profit": -8.93
-    },
-    {
-      "id": 72,
-      "created_at": "2026-12-08T20:38:10.716282",
-      "game_date": "2026-12-09",
-      "game_id": "d227a4aed470de9d15141e0e5fd3191e",
-      "matchup": "Boston Celtics @ Atlanta Hawks",
-      "market_type": "TOTAL",
-      "selection": "UNDER 216.5",
-      "odds": 1.94,
-      "model_prob": 0.6625,
-      "edge": 0.147,
-      "stake_amount": 8.93,
-      "status": "WON",
-      "actual_value": 208.0,
-      "profit": 8.39
-    },
-    {
-      "id": 71,
-      "created_at": "2026-12-08T20:38:10.714446",
-      "game_date": "2026-12-09",
-      "game_id": "d227a4aed470de9d15141e0e5fd3191e",
-      "matchup": "Boston Celtics @ Atlanta Hawks",
-      "market_type": "TOTAL",
-      "selection": "UNDER 217.0",
-      "odds": 1.93,
-      "model_prob": 0.6685,
-      "edge": 0.1504,
-      "stake_amount": 8.93,
-      "status": "WON",
-      "actual_value": 208.0,
-      "profit": 8.3
     }
   ]
 }
