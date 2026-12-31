@@ -1,34 +1,37 @@
 {
-  "updated_at": "2026-12-31 00:29 UTC",
+  "updated_at": "2026-12-31 16:33 UTC",
   "daily_picks": [
     {
       "game_date": "2026-12-31",
-      "game_id": "401910225",
-      "matchup": "Houston Rockets @ Golden State Warriors",
+      "game_id": "401910226",
+      "matchup": "San Antonio Spurs @ Charlotte Hornets",
       "market_type": "TOTAL",
-      "selection": "OVER 221.5 PTS (Proy: 236.2)",
-      "raw_selection": "OVER 221.5",
+      "selection": "UNDER 205.5 PTS (Proy: 199.7)",
+      "raw_selection": "UNDER 205.5",
       "odds": 1.91,
-      "model_prob": 0.7224,
-      "edge": 0.1989,
-      "stake_pct": 0.025,
-      "stake_amount": 8.12
-    },
-    {
-      "game_date": "2026-12-31",
-      "game_id": "401910224",
-      "matchup": "New York Knicks @ Utah Jazz",
-      "market_type": "TOTAL",
-      "selection": "OVER 225.5 PTS (Proy: 233.7)",
-      "raw_selection": "OVER 225.5",
-      "odds": 1.91,
-      "model_prob": 0.6378,
-      "edge": 0.1142,
-      "stake_pct": 0.025,
-      "stake_amount": 8.12
+      "model_prob": 0.6022,
+      "edge": 0.0787,
+      "stake_pct": 0.0206,
+      "stake_amount": 6.51
     }
   ],
   "history": [
+    {
+      "id": 189,
+      "created_at": "2026-12-31T16:33:08.128128",
+      "game_date": "2026-12-31",
+      "game_id": "401910226",
+      "matchup": "San Antonio Spurs @ Charlotte Hornets",
+      "market_type": "TOTAL",
+      "selection": "UNDER 205.5",
+      "odds": 1.91,
+      "model_prob": 0.6022,
+      "edge": 0.0787,
+      "stake_amount": 6.51,
+      "status": "PENDING",
+      "actual_value": null,
+      "profit": 0.0
+    },
     {
       "id": 188,
       "created_at": "2026-12-30T16:19:49.410156",
@@ -1612,22 +1615,6 @@
       "status": "WON",
       "actual_value": 11.0,
       "profit": 10.33
-    },
-    {
-      "id": 89,
-      "created_at": "2026-12-13T23:57:25.102189",
-      "game_date": "2026-12-13",
-      "game_id": "668bd6ef9185b18eeb7e2c05a9e32f55",
-      "matchup": "Houston Rockets @ Chicago Bulls",
-      "market_type": "PLAYER_PTS",
-      "selection": "Reed Sheppard OVER 3.5 PTS",
-      "odds": 2.0,
-      "model_prob": 0.7691,
-      "edge": 0.2691,
-      "stake_amount": 10.33,
-      "status": "LOST",
-      "actual_value": 0.0,
-      "profit": -10.33
     }
   ]
 }
