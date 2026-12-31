@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 16:19 UTC",
+  "updated_at": "2026-12-31 00:29 UTC",
   "daily_picks": [
     {
       "game_date": "2026-12-31",
@@ -73,9 +73,9 @@
       "model_prob": 0.6747,
       "edge": 0.1512,
       "stake_amount": 8.15,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": 227.0,
+      "profit": -8.15
     },
     {
       "id": 185,
@@ -89,9 +89,9 @@
       "model_prob": 0.6768,
       "edge": 0.1533,
       "stake_amount": 8.15,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "WON",
+      "actual_value": 213.0,
+      "profit": 7.42
     },
     {
       "id": 184,
@@ -105,9 +105,9 @@
       "model_prob": 0.7028,
       "edge": 0.1793,
       "stake_amount": 8.15,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": 250.0,
+      "profit": -8.15
     },
     {
       "id": 183,
