@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 16:50 UTC",
+  "updated_at": "2027-01-02 00:44 UTC",
   "daily_picks": [
     {
       "game_date": "2027-01-01",
@@ -86,9 +86,9 @@
       "model_prob": 0.7095,
       "edge": 0.1859,
       "stake_amount": 7.72,
-      "status": "PENDING",
-      "actual_value": null,
-      "profit": 0.0
+      "status": "LOST",
+      "actual_value": 221.0,
+      "profit": -7.72
     },
     {
       "id": 189,
